@@ -1,0 +1,27 @@
+# Compile of lab3_fsm.v was successful.
+# Compile of lab3_tb.v was successful.
+# 2 compiles, 0 failed with no errors.
+vsim -gui work.lab3_tb
+# vsim -gui work.lab3_tb 
+# Start time: 11:29:27 on Apr 17,2026
+# Loading work.lab3_tb
+# Loading work.lab3_fsm
+add wave -position end  sim:/lab3_tb/clk
+add wave -position end  sim:/lab3_tb/sw
+add wave -position end  sim:/lab3_tb/uut/next_state
+run
+# Starting Test 1: Correct unlock sequence...
+# PASSED: Unlock correctly asserted.
+# Compile of lab3_fsm.v was successful.
+# Compile of lab3_tb.v was successful.
+# 2 compiles, 0 failed with no errors.
+run
+# ** Error: FAILED: Unlock should be LOW after input high post-unlock.
+#    Time: 110 ps  Scope: lab3_tb File: C:/Users/amdonnel/QUARTUS_FILES/lab3/lab3_tb.v Line: 65
+# Starting Test 2: Incorrect sequence...
+run
+add wave -position end  sim:/lab3_tb/uut/unlock
+run
+# Compile of lab3_fsm.v failed with 1 errors.
+# Compile of lab3_tb.v was successful.
+# 2 compiles, 1 failed with 1 error.
