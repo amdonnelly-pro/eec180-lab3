@@ -1,0 +1,18 @@
+
+
+lab3_fsm my_fsm(
+	.clk(clk),
+	.SW(sw),
+	.unlock(
+	.state(LEDR),
+	
+
+
+
+
+  lab3_fsm uut (
+    .clk(clk),
+    .sw(sw),
+    .unlock(HEX0[0]),
+	 
+  );

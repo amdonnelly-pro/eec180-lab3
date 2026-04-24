@@ -1,0 +1,117 @@
+// Sequential always block
+
+module lab3_fsm(input [9:1] sw,
+							input clk,
+							output reg unlock);
+
+	reg [8:0] cur_state;
+	reg [8:0] next_state;
+	
+	parameter init = 		9'b1;
+	parameter hFirst = 	9'b1 << 1;
+	parameter lFirst = 	9'b1 << 2;
+	parameter hSecond = 	9'b1 << 3;
+	parameter lSecond = 	9'b1 << 4;
+	parameter hThird = 	9'b1 << 5;
+	parameter lThird = 	9'b1 << 6;
+	parameter hFourth = 	9'b1 << 7;
+	parameter lFourth = 	9'b1 << 8;
+
+
+	wire any = sw[1] & sw[2] & sw[3] & sw[4] &
+			sw[5] & sw[6] & sw[7] & sw[8] & 
+			sw[9];
+
+	always @ (posedge clk) cur_state <= next_state;
+
+	
+	always @(*) begin
+		
+		next_state = init;
+		unlock = 0;
+		
+		case (cur_state)
+			init: begin
+				if (sw[9]) begin
+					next_state = hFirst;
+				end else begin
+					next_state = init;
+				end
+			end
+			
+			hFirst: begin
+				if (!sw[9]) begin
+					next_state = lFirst;
+				end else begin
+					next_state = hFirst;
+				end
+			end
+			
+			lFirst: begin
+				if (sw[9]) begin
+					next_state = hSecond;
+				end else if (!sw[9] & any) begin
+					next_state = init;
+				end else begin
+					next_state = lFirst;
+				end
+			end
+			
+			hSecond: begin
+				if (!sw[9]) begin
+					next_state = lSecond;
+				end else begin
+					next_state = hSecond;
+				end
+			end
+			
+			lSecond: begin
+				if (sw[9]) begin
+					next_state = hThird;
+				end else if (!sw[9] & any) begin
+					next_state = init;
+				end else begin
+					next_state = lSecond;
+				end
+			end
+
+			
+			
+			hThird: begin
+				if (!sw[9]) begin
+					next_state = lThird;
+				end else begin
+					next_state = hThird;
+				end
+			end
+			
+			lThird: begin
+				if (sw[9]) begin
+					next_state = hFourth;
+				end else if (!sw[9] & any) begin
+					next_state = init;
+				end else begin
+					next_state = lThird;
+				end
+			end
+			
+			hFourth: begin
+				if (!sw[9]) begin
+					next_state = lFourth;
+				end else begin
+					next_state = hFourth;
+				end
+			end
+			
+			lFourth: begin
+				unlock = 1;
+				if (any) begin
+					next_state = init;
+				end else begin
+					next_state = lFourth;
+				end
+			end
+		endcase
+	end
+endmodule
+

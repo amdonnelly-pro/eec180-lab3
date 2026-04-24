@@ -1,0 +1,74 @@
+# Compile of lab3_fsm.v was successful.
+# Compile of lab3_tb.v was successful.
+# 2 compiles, 0 failed with no errors.
+# Compile of lab3_fsm.v was successful.
+# Compile of lab3_tb.v was successful.
+# 2 compiles, 0 failed with no errors.
+vsim -gui work.lab3_tb
+# vsim -gui work.lab3_tb 
+# Start time: 10:18:13 on Apr 24,2026
+# Loading work.lab3_tb
+# Loading work.lab3_fsm
+# ** Error (suppressible): (vsim-3053) C:/Users/amdonnel/QUARTUS_FILES/lab3/lab3_tb.v(20): Illegal output or inout port connection for port 'state'.
+#    Time: 0 ps  Iteration: 0  Instance: /lab3_tb/uut File: C:/Users/amdonnel/QUARTUS_FILES/lab3/lab3_fsm.v
+# Error loading design
+# End time: 10:18:13 on Apr 24,2026, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+# Compile of lab3_fsm.v was successful.
+# Compile of lab3_tb.v was successful.
+# 2 compiles, 0 failed with no errors.
+vsim -gui work.lab3_tb
+# vsim -gui work.lab3_tb 
+# Start time: 10:18:29 on Apr 24,2026
+# Loading work.lab3_tb
+# Loading work.lab3_fsm
+# ** Error (suppressible): (vsim-3053) C:/Users/amdonnel/QUARTUS_FILES/lab3/lab3_tb.v(20): Illegal output or inout port connection for port 'state'.
+#    Time: 0 ps  Iteration: 0  Instance: /lab3_tb/uut File: C:/Users/amdonnel/QUARTUS_FILES/lab3/lab3_fsm.v
+# Error loading design
+# End time: 10:18:30 on Apr 24,2026, Elapsed time: 0:00:01
+# Errors: 1, Warnings: 0
+# Compile of lab3_fsm.v was successful.
+# Compile of lab3_tb.v was successful.
+# 2 compiles, 0 failed with no errors.
+# Compile of lab3_fsm.v was successful.
+# Compile of lab3_tb.v was successful.
+# 2 compiles, 0 failed with no errors.
+vsim -gui work.lab3_tb
+# vsim -gui work.lab3_tb 
+# Start time: 10:20:18 on Apr 24,2026
+# Loading work.lab3_tb
+# Loading work.lab3_fsm
+add wave -position end  sim:/lab3_tb/uut/clk
+add wave -position end  sim:/lab3_tb/uut/cur_state
+add wave -position end  sim:/lab3_tb/uut/unlock
+run
+run
+# Starting Test 1: Correct unlock sequence...
+run
+run
+run
+run
+run
+run
+run
+# PASSED: Unlock correctly asserted.
+run
+run
+# PASSED: Unlock correctly de-asserted.
+# Starting Test 2: Incorrect sequence...
+run
+run
+run
+run
+run
+# PASSED: Unlock correctly stayed LOW for bad sequence.
+run
+run
+run
+run
+# Pass: Unlock has remained low
+run
+run
+run
+run
+run
